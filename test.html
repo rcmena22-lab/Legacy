@@ -1,0 +1,805 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: right; font: 12.0px Times}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: right; font: 12.0px Times; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p dir="rtl" class="p1">&lt;!DOCTYPE html&gt;</p>
+<p dir="rtl" class="p1">&lt;html lang="en"&gt;</p>
+<p dir="rtl" class="p1">&lt;head&gt;</p>
+<p dir="rtl" class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p dir="rtl" class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p dir="rtl" class="p1">&lt;title&gt;Legacy Rentals | RV Camper Rentals — Iowa&lt;/title&gt;</p>
+<p dir="rtl" class="p1">&lt;link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&amp;family=DM+Sans:wght@300;400;500&amp;display=swap" rel="stylesheet"&gt;</p>
+<p dir="rtl" class="p1">&lt;style&gt;</p>
+<p dir="rtl" class="p1">:root{--bg:#0d0d0d;--bg2:#111411;--bg3:#141814;--card:#1c1e1c;--border:rgba(255,255,255,0.08);--amber:#e8a840;--amber2:#c98b28;--cream:#f5ede0;--text:#f0ebe3;--muted:#8a8278;--green:#4a7c5f;--radius:16px;}</p>
+<p dir="rtl" class="p1">*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}</p>
+<p dir="rtl" class="p1">html{scroll-behavior:smooth;}</p>
+<p dir="rtl" class="p1">body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:400;line-height:1.6;overflow-x:hidden;}</p>
+<p dir="rtl" class="p1">h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:700;line-height:1.2;}</p>
+<p dir="rtl" class="p1">a{color:inherit;text-decoration:none;}</p>
+<p dir="rtl" class="p1">nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1rem 2.5rem;background:rgba(10,13,10,0.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);}</p>
+<p dir="rtl" class="p1">.nav-logo{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:900;color:var(--amber);letter-spacing:0.02em;}</p>
+<p dir="rtl" class="p1">.nav-links{display:flex;gap:1.5rem;align-items:center;}</p>
+<p dir="rtl" class="p1">.nav-links a{font-size:0.78rem;font-weight:500;color:var(--muted);letter-spacing:0.05em;text-transform:uppercase;transition:color 0.2s;}</p>
+<p dir="rtl" class="p1">.nav-links a:hover{color:var(--text);}</p>
+<p dir="rtl" class="p1">.nav-book-btn{display:flex;align-items:center;gap:0.4rem;background:var(--amber);color:#1a1000;padding:0.55rem 1.3rem;border-radius:50px;font-size:0.78rem;font-weight:500;letter-spacing:0.04em;text-transform:uppercase;transition:all 0.2s;border:none;cursor:pointer;}</p>
+<p dir="rtl" class="p1">.nav-book-btn:hover{background:var(--amber2);transform:translateY(-1px);}</p>
+<p dir="rtl" class="p1">.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}</p>
+<p dir="rtl" class="p1">.hamburger span{display:block;width:24px;height:2px;background:var(--text);border-radius:2px;}</p>
+<p dir="rtl" class="p1">.mobile-menu{display:none;flex-direction:column;gap:1.5rem;position:fixed;top:65px;left:0;right:0;background:rgba(10,13,10,0.97);padding:2rem 2.5rem;border-bottom:1px solid var(--border);z-index:199;}</p>
+<p dir="rtl" class="p1">.mobile-menu a{font-size:1rem;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:0.05em;}</p>
+<p dir="rtl" class="p1">.mobile-menu.open{display:flex;}</p>
+<p dir="rtl" class="p1">/* HERO */</p>
+<p dir="rtl" class="p1">#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:8rem 2rem 4rem;text-align:center;}</p>
+<p dir="rtl" class="p1">.hero-scene{position:absolute;inset:0;overflow:hidden;}</p>
+<p dir="rtl" class="p1">.sky-layer{position:absolute;inset:0;background:linear-gradient(180deg,#040608 0%,#080d06 28%,#0c1509 55%,#112010 75%,#182d14 100%);}</p>
+<p dir="rtl" class="p1">.stars-layer{position:absolute;inset:0;}</p>
+<p dir="rtl" class="p1">.stars-layer::before{content:'';position:absolute;inset:0;background-image:radial-gradient(1px 1px at 8% 6%,rgba(255,255,255,0.9) 0%,transparent 100%),radial-gradient(1px 1px at 18% 12%,rgba(255,255,255,0.6) 0%,transparent 100%),radial-gradient(1.5px 1.5px at 28% 4%,rgba(255,255,240,.95) 0%,transparent 100%),radial-gradient(1px 1px at 38% 9%,rgba(255,255,255,.7) 0%,transparent 100%),radial-gradient(1px 1px at 52% 3%,rgba(255,255,255,.8) 0%,transparent 100%),radial-gradient(1.5px 1.5px at 63% 7%,rgba(255,248,220,.9) 0%,transparent 100%),radial-gradient(1px 1px at 74% 11%,rgba(255,255,255,.6) 0%,transparent 100%),radial-gradient(1px 1px at 85% 5%,rgba(255,255,255,.85) 0%,transparent 100%),radial-gradient(1px 1px at 93% 14%,rgba(255,255,255,.7) 0%,transparent 100%),radial-gradient(1px 1px at 12% 22%,rgba(255,255,255,.5) 0%,transparent 100%),radial-gradient(1px 1px at 44% 18%,rgba(255,255,255,.6) 0%,transparent 100%),radial-gradient(1px 1px at 68% 20%,rgba(255,255,255,.4) 0%,transparent 100%),radial-gradient(1px 1px at 79% 25%,rgba(255,255,255,.55) 0%,transparent 100%),radial-gradient(1.5px 1.5px at 3% 30%,rgba(255,248,200,.7) 0%,transparent 100%),radial-gradient(1px 1px at 56% 28%,rgba(255,255,255,.45) 0%,transparent 100%);}</p>
+<p dir="rtl" class="p1">.moon{position:absolute;top:9%;right:18%;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 38% 38%,#fff9e0 0%,#f5e88a 35%,rgba(232,200,80,.3) 65%,transparent 100%);}</p>
+<p dir="rtl" class="p1">.fireflies{position:absolute;inset:0;pointer-events:none;}</p>
+<p dir="rtl" class="p1">.ff{position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(180,240,130,.8);animation:ffblink 3s ease-in-out infinite;}</p>
+<p dir="rtl" class="p1">.ff:nth-child(1){left:12%;bottom:38%;animation-delay:0s;} .ff:nth-child(2){left:34%;bottom:42%;animation-delay:.8s;} .ff:nth-child(3){left:58%;bottom:36%;animation-delay:1.4s;} .ff:nth-child(4){left:72%;bottom:44%;animation-delay:.3s;} .ff:nth-child(5){left:88%;bottom:40%;animation-delay:1.9s;} .ff:nth-child(6){left:22%;bottom:50%;animation-delay:1.1s;} .ff:nth-child(7){left:46%;bottom:48%;animation-delay:2.2s;}</p>
+<p dir="rtl" class="p1">@keyframes ffblink{0%,100%{opacity:0;transform:scale(.6);}50%{opacity:1;transform:scale(1.2);}}</p>
+<p dir="rtl" class="p1">.hero-overlay{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(0,0,0,.25) 0%,rgba(0,0,0,.55) 100%);}</p>
+<p dir="rtl" class="p1">.hero-content{position:relative;z-index:2;max-width:860px;}</p>
+<p dir="rtl" class="p1">.hero-eyebrow{display:inline-block;font-size:0.75rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);border:1px solid rgba(232,168,64,.35);border-radius:50px;padding:.4rem 1.2rem;margin-bottom:1.5rem;}</p>
+<p dir="rtl" class="p1">.hero-title{font-size:clamp(3rem,8vw,6.5rem);font-weight:900;color:var(--cream);line-height:1.0;margin-bottom:.5rem;text-shadow:0 2px 30px rgba(0,0,0,.5);}</p>
+<p dir="rtl" class="p1">.hero-title em{color:var(--amber);font-style:italic;}</p>
+<p dir="rtl" class="p1">.hero-subtitle{font-size:clamp(1rem,2.5vw,1.35rem);color:rgba(240,235,227,.75);max-width:560px;margin:1.5rem auto 2.5rem;font-weight:300;}</p>
+<p dir="rtl" class="p1">.hero-ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}</p>
+<p dir="rtl" class="p1">.btn-primary{background:var(--amber);color:#1a1000;padding:.85rem 2.2rem;border-radius:50px;font-size:.95rem;font-weight:500;letter-spacing:.03em;transition:all .2s;border:none;cursor:pointer;display:inline-block;}</p>
+<p dir="rtl" class="p1">.btn-primary:hover{background:var(--amber2);transform:translateY(-2px);}</p>
+<p dir="rtl" class="p1">.btn-outline{background:transparent;color:var(--text);padding:.85rem 2.2rem;border-radius:50px;font-size:.95rem;font-weight:500;border:1px solid rgba(255,255,255,.18);transition:all .2s;display:inline-block;}</p>
+<p dir="rtl" class="p1">.btn-outline:hover{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.06);}</p>
+<p dir="rtl" class="p1">.hero-scroll{margin-top:4rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--muted);font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;}</p>
+<p dir="rtl" class="p1">.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--amber),transparent);animation:scrollAnim 1.8s ease-in-out infinite;}</p>
+<p dir="rtl" class="p1">@keyframes scrollAnim{0%,100%{opacity:.3;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.2)}}</p>
+<p dir="rtl" class="p1">section{padding:6rem 2rem;}</p>
+<p dir="rtl" class="p1">.section-inner{max-width:1100px;margin:0 auto;}</p>
+<p dir="rtl" class="p1">.section-label{display:inline-block;font-size:.7rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--amber);margin-bottom:1rem;}</p>
+<p dir="rtl" class="p1">.section-title{font-size:clamp(2rem,5vw,3.2rem);color:var(--cream);margin-bottom:1rem;}</p>
+<p dir="rtl" class="p1">.section-sub{font-size:1.05rem;color:var(--muted);max-width:520px;font-weight:300;line-height:1.75;}</p>
+<p dir="rtl" class="p1">.divider{width:60px;height:2px;background:var(--amber);margin:1.5rem 0;border-radius:2px;}</p>
+<p dir="rtl" class="p1">/* CAMPERS */</p>
+<p dir="rtl" class="p1">#campers{background:var(--bg2);}</p>
+<p dir="rtl" class="p1">.campers-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:3rem;}</p>
+<p dir="rtl" class="p1">.camper-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:transform .3s,border-color .3s;}</p>
+<p dir="rtl" class="p1">.camper-card:hover{transform:translateY(-6px);border-color:rgba(232,168,64,.3);}</p>
+<p dir="rtl" class="p1">.camper-img{height:200px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}</p>
+<p dir="rtl" class="p1">.camper-img-couples{background:linear-gradient(135deg,#1a1f1a 0%,#2a3520 50%,#1f2a1a 100%);}</p>
+<p dir="rtl" class="p1">.camper-img-bunkhouse{background:linear-gradient(135deg,#1a1a2a 0%,#20253a 50%,#1a2030 100%);}</p>
+<p dir="rtl" class="p1">.camper-img-icon{font-size:4rem;opacity:.4;}</p>
+<p dir="rtl" class="p1">.camper-badge{position:absolute;top:1rem;right:1rem;background:var(--amber);color:#1a1000;font-size:.7rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .75rem;border-radius:50px;}</p>
+<p dir="rtl" class="p1">.camper-body{padding:1.5rem;}</p>
+<p dir="rtl" class="p1">.camper-type{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:.5rem;}</p>
+<p dir="rtl" class="p1">.camper-name{font-size:1.4rem;color:var(--cream);margin-bottom:.75rem;}</p>
+<p dir="rtl" class="p1">.camper-desc{font-size:.9rem;color:var(--muted);line-height:1.7;margin-bottom:1.5rem;}</p>
+<p dir="rtl" class="p1">.camper-features{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem;}</p>
+<p dir="rtl" class="p1">.feature-tag{font-size:.75rem;background:rgba(255,255,255,.05);border:1px solid var(--border);padding:.3rem .75rem;border-radius:50px;color:var(--muted);}</p>
+<p dir="rtl" class="p1">.camper-footer{display:flex;justify-content:space-between;align-items:center;}</p>
+<p dir="rtl" class="p1">.camper-price{font-size:1.5rem;font-family:'Playfair Display',serif;color:var(--amber);}</p>
+<p dir="rtl" class="p1">.camper-price span{font-size:.8rem;color:var(--muted);font-family:'DM Sans',sans-serif;}</p>
+<p dir="rtl" class="p1">.book-card-btn{background:transparent;border:1px solid var(--amber);color:var(--amber);padding:.55rem 1.2rem;border-radius:50px;font-size:.8rem;font-weight:500;cursor:pointer;transition:all .2s;}</p>
+<p dir="rtl" class="p1">.book-card-btn:hover{background:var(--amber);color:#1a1000;}</p>
+<p dir="rtl" class="p1">/* INCLUDED */</p>
+<p dir="rtl" class="p1">#included{background:var(--bg3);}</p>
+<p dir="rtl" class="p1">.included-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem;}</p>
+<p dir="rtl" class="p1">.included-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem 1.5rem;transition:border-color .3s;}</p>
+<p dir="rtl" class="p1">.included-card:hover{border-color:rgba(232,168,64,.25);}</p>
+<p dir="rtl" class="p1">.ic-icon{font-size:1.75rem;margin-bottom:.75rem;}</p>
+<p dir="rtl" class="p1">.ic-title{font-size:1rem;color:var(--cream);font-weight:500;margin-bottom:.75rem;}</p>
+<p dir="rtl" class="p1">.ic-list{list-style:none;display:flex;flex-direction:column;gap:.4rem;}</p>
+<p dir="rtl" class="p1">.ic-list li{font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:.5rem;}</p>
+<p dir="rtl" class="p1">.ic-list li::before{content:'';display:block;width:5px;height:5px;border-radius:50%;background:var(--amber);flex-shrink:0;}</p>
+<p dir="rtl" class="p1">/* DELIVERY */</p>
+<p dir="rtl" class="p1">#delivery{background:var(--bg2);}</p>
+<p dir="rtl" class="p1">.delivery-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3rem;align-items:center;}</p>
+<p dir="rtl" class="p1">.delivery-visual{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:3rem 2rem;text-align:center;}</p>
+<p dir="rtl" class="p1">.delivery-icon-big{font-size:5rem;margin-bottom:1rem;opacity:.5;}</p>
+<p dir="rtl" class="p1">.delivery-tagline{font-size:1.1rem;color:var(--amber);font-family:'Playfair Display',serif;font-style:italic;}</p>
+<p dir="rtl" class="p1">.delivery-steps{display:flex;flex-direction:column;gap:1.5rem;margin-top:2rem;}</p>
+<p dir="rtl" class="p1">.step{display:flex;gap:1.25rem;align-items:flex-start;}</p>
+<p dir="rtl" class="p1">.step-num{min-width:36px;height:36px;border-radius:50%;background:rgba(232,168,64,.12);border:1px solid rgba(232,168,64,.3);color:var(--amber);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:500;}</p>
+<p dir="rtl" class="p1">.step-title{font-size:1rem;color:var(--cream);margin-bottom:.25rem;font-weight:500;}</p>
+<p dir="rtl" class="p1">.step-desc{font-size:.875rem;color:var(--muted);}</p>
+<p dir="rtl" class="p1">/* FAMILY */</p>
+<p dir="rtl" class="p1">#family{background:var(--bg);}</p>
+<p dir="rtl" class="p1">.fun-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem;}</p>
+<p dir="rtl" class="p1">.fun-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:2rem 1.5rem;text-align:center;transition:border-color .3s,transform .3s;}</p>
+<p dir="rtl" class="p1">.fun-card:hover{border-color:rgba(232,168,64,.3);transform:translateY(-4px);}</p>
+<p dir="rtl" class="p1">.fun-card:first-child{grid-column:span 2;}</p>
+<p dir="rtl" class="p1">.fun-emoji{font-size:2.5rem;margin-bottom:1rem;}</p>
+<p dir="rtl" class="p1">.fun-card h3{font-size:1.15rem;color:var(--cream);margin-bottom:.5rem;}</p>
+<p dir="rtl" class="p1">.fun-card p{font-size:.875rem;color:var(--muted);line-height:1.7;}</p>
+<p dir="rtl" class="p1">/* ADD-ONS */</p>
+<p dir="rtl" class="p1">#addons{background:var(--bg2);}</p>
+<p dir="rtl" class="p1">.addons-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:3rem;}</p>
+<p dir="rtl" class="p1">.addon-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;transition:all .3s;}</p>
+<p dir="rtl" class="p1">.addon-card:hover{border-color:rgba(232,168,64,.3);transform:translateY(-3px);}</p>
+<p dir="rtl" class="p1">.addon-icon{font-size:1.75rem;margin-bottom:.75rem;}</p>
+<p dir="rtl" class="p1">.addon-name{font-size:1rem;color:var(--cream);font-weight:500;margin-bottom:.25rem;}</p>
+<p dir="rtl" class="p1">.addon-desc{font-size:.825rem;color:var(--muted);line-height:1.6;margin-bottom:.75rem;}</p>
+<p dir="rtl" class="p1">.addon-price{font-size:.875rem;color:var(--amber);font-weight:500;}</p>
+<p dir="rtl" class="p1">/* REVIEWS */</p>
+<p dir="rtl" class="p1">#reviews{background:var(--bg3);}</p>
+<p dir="rtl" class="p1">.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}</p>
+<p dir="rtl" class="p1">.review-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;transition:border-color .3s,transform .3s;}</p>
+<p dir="rtl" class="p1">.review-card:hover{border-color:rgba(232,168,64,.25);transform:translateY(-4px);}</p>
+<p dir="rtl" class="p1">.review-stars{color:var(--amber);font-size:1rem;letter-spacing:.1em;margin-bottom:1rem;}</p>
+<p dir="rtl" class="p1">.review-text{font-size:.925rem;color:var(--muted);line-height:1.8;font-style:italic;margin-bottom:1.5rem;position:relative;padding-left:1.5rem;}</p>
+<p dir="rtl" class="p1">.review-text::before{content:'\201C';font-family:'Playfair Display',serif;font-size:3rem;color:rgba(232,168,64,.2);position:absolute;top:-.5rem;left:-.25rem;line-height:1;}</p>
+<p dir="rtl" class="p1">.review-author{display:flex;align-items:center;gap:.75rem;}</p>
+<p dir="rtl" class="p1">.review-avatar{width:40px;height:40px;border-radius:50%;background:rgba(232,168,64,.15);border:1px solid rgba(232,168,64,.25);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1rem;color:var(--amber);font-weight:700;}</p>
+<p dir="rtl" class="p1">.review-name{font-size:.9rem;color:var(--cream);font-weight:500;}</p>
+<p dir="rtl" class="p1">.review-location{font-size:.75rem;color:var(--muted);}</p>
+<p dir="rtl" class="p1">/* GALLERY */</p>
+<p dir="rtl" class="p1">#gallery{background:var(--bg2);}</p>
+<p dir="rtl" class="p1">.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-top:3rem;}</p>
+<p dir="rtl" class="p1">.gallery-item{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;position:relative;cursor:pointer;transition:transform .3s,border-color .3s;display:flex;align-items:center;justify-content:center;min-height:160px;}</p>
+<p dir="rtl" class="p1">.gallery-item:hover{transform:scale(1.02);border-color:rgba(232,168,64,.3);}</p>
+<p dir="rtl" class="p1">.gallery-item:nth-child(1){grid-column:span 2;grid-row:span 2;min-height:340px;}</p>
+<p dir="rtl" class="p1">.gallery-item:nth-child(5){grid-column:span 2;}</p>
+<p dir="rtl" class="p1">.gallery-placeholder{display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:.2;text-align:center;padding:1rem;}</p>
+<p dir="rtl" class="p1">.gallery-placeholder .gp-icon{font-size:2rem;}</p>
+<p dir="rtl" class="p1">.gallery-placeholder p{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;}</p>
+<p dir="rtl" class="p1">.gallery-item:nth-child(1) .gallery-placeholder .gp-icon{font-size:3.5rem;}</p>
+<p dir="rtl" class="p1">.gallery-overlay{position:absolute;inset:0;background:rgba(232,168,64,.08);opacity:0;transition:opacity .3s;display:flex;align-items:center;justify-content:center;}</p>
+<p dir="rtl" class="p1">.gallery-item:hover .gallery-overlay{opacity:1;}</p>
+<p dir="rtl" class="p1">.gallery-overlay-text{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);}</p>
+<p dir="rtl" class="p1">/* BOOK STRIP */</p>
+<p dir="rtl" class="p1">#booknow{background:linear-gradient(135deg,#100e00 0%,#1a1600 50%,#100e00 100%);border-top:1px solid rgba(232,168,64,.15);border-bottom:1px solid rgba(232,168,64,.15);padding:5rem 2rem;text-align:center;}</p>
+<p dir="rtl" class="p1">.booknow-title{font-size:clamp(2.5rem,7vw,5rem);color:var(--amber);margin-bottom:.75rem;}</p>
+<p dir="rtl" class="p1">.booknow-sub{font-size:1.15rem;color:rgba(232,168,64,.6);margin-bottom:2.5rem;font-weight:300;font-style:italic;font-family:'Playfair Display',serif;}</p>
+<p dir="rtl" class="p1">.booknow-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}</p>
+<p dir="rtl" class="p1">.btn-big{font-size:1.05rem;padding:1rem 2.8rem;border-radius:50px;font-weight:500;border:none;cursor:pointer;transition:all .2s;display:inline-block;}</p>
+<p dir="rtl" class="p1">.btn-big-amber{background:var(--amber);color:#1a1000;}</p>
+<p dir="rtl" class="p1">.btn-big-amber:hover{background:var(--amber2);transform:translateY(-3px);}</p>
+<p dir="rtl" class="p1">.btn-big-outline{background:transparent;border:1px solid rgba(232,168,64,.4);color:var(--amber);}</p>
+<p dir="rtl" class="p1">.btn-big-outline:hover{background:rgba(232,168,64,.08);transform:translateY(-3px);}</p>
+<p dir="rtl" class="p1">/* BOOKING FORM */</p>
+<p dir="rtl" class="p1">#booking{background:var(--bg);}</p>
+<p dir="rtl" class="p1">.booking-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;margin-top:3rem;}</p>
+<p dir="rtl" class="p1">.booking-info h3{font-size:1.6rem;color:var(--cream);margin-bottom:1rem;}</p>
+<p dir="rtl" class="p1">.booking-info p{font-size:.925rem;color:var(--muted);line-height:1.8;margin-bottom:1.5rem;}</p>
+<p dir="rtl" class="p1">.booking-features{display:flex;flex-direction:column;gap:.75rem;}</p>
+<p dir="rtl" class="p1">.booking-feature{display:flex;gap:.75rem;align-items:center;}</p>
+<p dir="rtl" class="p1">.booking-feature-dot{width:6px;height:6px;border-radius:50%;background:var(--amber);flex-shrink:0;}</p>
+<p dir="rtl" class="p1">.booking-feature span{font-size:.875rem;color:var(--muted);}</p>
+<p dir="rtl" class="p1">.booking-form{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:2.5rem;}</p>
+<p dir="rtl" class="p1">.form-title{font-size:1.2rem;color:var(--cream);margin-bottom:1.5rem;font-weight:500;}</p>
+<p dir="rtl" class="p1">.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}</p>
+<p dir="rtl" class="p1">.form-group{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1rem;}</p>
+<p dir="rtl" class="p1">.form-group label{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}</p>
+<p dir="rtl" class="p1">.form-group input,.form-group select,.form-group textarea{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:10px;padding:.75rem 1rem;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.9rem;transition:border-color .2s;outline:none;}</p>
+<p dir="rtl" class="p1">.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:rgba(232,168,64,.5);}</p>
+<p dir="rtl" class="p1">.form-group select option{background:var(--card);}</p>
+<p dir="rtl" class="p1">.form-group textarea{resize:vertical;min-height:90px;}</p>
+<p dir="rtl" class="p1">.form-submit{width:100%;background:var(--amber);color:#1a1000;border:none;padding:1rem;border-radius:50px;font-size:1rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}</p>
+<p dir="rtl" class="p1">.form-submit:hover{background:var(--amber2);transform:translateY(-2px);}</p>
+<p dir="rtl" class="p1">/* FAQ */</p>
+<p dir="rtl" class="p1">#faq{background:var(--bg3);}</p>
+<p dir="rtl" class="p1">.faq-list{margin-top:3rem;display:flex;flex-direction:column;gap:.75rem;max-width:780px;}</p>
+<p dir="rtl" class="p1">.faq-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}</p>
+<p dir="rtl" class="p1">.faq-q{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 1.5rem;cursor:pointer;transition:background .2s;}</p>
+<p dir="rtl" class="p1">.faq-q:hover{background:rgba(255,255,255,.03);}</p>
+<p dir="rtl" class="p1">.faq-q-text{font-size:.975rem;color:var(--cream);font-weight:500;}</p>
+<p dir="rtl" class="p1">.faq-chevron{color:var(--amber);font-size:1.2rem;transition:transform .3s;flex-shrink:0;line-height:1;}</p>
+<p dir="rtl" class="p1">.faq-item.open .faq-chevron{transform:rotate(180deg);}</p>
+<p dir="rtl" class="p1">.faq-a{display:none;padding:0 1.5rem 1.25rem;font-size:.9rem;color:var(--muted);line-height:1.8;}</p>
+<p dir="rtl" class="p1">.faq-item.open .faq-a{display:block;}</p>
+<p dir="rtl" class="p1">/* CONTACT */</p>
+<p dir="rtl" class="p1">#contact{background:var(--bg2);padding:4rem 2rem;}</p>
+<p dir="rtl" class="p1">.contact-strip{max-width:600px;margin:0 auto;text-align:center;}</p>
+<p dir="rtl" class="p1">.contact-strip h2{font-size:clamp(1.8rem,4vw,2.5rem);color:var(--cream);margin-bottom:.5rem;}</p>
+<p dir="rtl" class="p1">.contact-strip p{font-size:1rem;color:var(--muted);font-style:italic;margin-bottom:2.5rem;}</p>
+<p dir="rtl" class="p1">.contact-fields{display:flex;flex-direction:column;gap:1rem;align-items:center;}</p>
+<p dir="rtl" class="p1">.contact-field-row{display:flex;gap:.75rem;width:100%;max-width:400px;}</p>
+<p dir="rtl" class="p1">.contact-field-row input{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:50px;padding:.75rem 1.5rem;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s;min-width:0;}</p>
+<p dir="rtl" class="p1">.contact-field-row input:focus{border-color:rgba(232,168,64,.5);}</p>
+<p dir="rtl" class="p1">.contact-field-row input[type=tel]{border-radius:50px;}</p>
+<p dir="rtl" class="p1">.contact-field-single{width:100%;max-width:400px;}</p>
+<p dir="rtl" class="p1">.contact-field-single input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:50px;padding:.75rem 1.5rem;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s;}</p>
+<p dir="rtl" class="p1">.contact-field-single input:focus{border-color:rgba(232,168,64,.5);}</p>
+<p dir="rtl" class="p1">.contact-send-btn{background:var(--amber);color:#1a1000;border:none;padding:.75rem 2rem;border-radius:50px;font-size:.9rem;font-weight:500;cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif;white-space:nowrap;}</p>
+<p dir="rtl" class="p1">.contact-send-btn:hover{background:var(--amber2);transform:translateY(-2px);}</p>
+<p dir="rtl" class="p1">.contact-info-line{display:flex;gap:2.5rem;justify-content:center;margin-top:2rem;flex-wrap:wrap;}</p>
+<p dir="rtl" class="p1">.contact-info-item{font-size:.875rem;color:var(--muted);}</p>
+<p dir="rtl" class="p1">.contact-info-item strong{color:var(--amber);display:block;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:.2rem;}</p>
+<p dir="rtl" class="p1">footer{background:var(--bg);border-top:1px solid var(--border);padding:3rem 2rem;text-align:center;}</p>
+<p dir="rtl" class="p1">.footer-logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:var(--amber);margin-bottom:.5rem;}</p>
+<p dir="rtl" class="p1">.footer-tagline{font-size:.85rem;color:var(--muted);font-style:italic;margin-bottom:1.5rem;}</p>
+<p dir="rtl" class="p1">.footer-links{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem;}</p>
+<p dir="rtl" class="p1">.footer-links a{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;transition:color .2s;}</p>
+<p dir="rtl" class="p1">.footer-links a:hover{color:var(--amber);}</p>
+<p dir="rtl" class="p1">.footer-copy{font-size:.78rem;color:rgba(255,255,255,.2);}</p>
+<p dir="rtl" class="p1">/* MODALS */</p>
+<p dir="rtl" class="p1">.modal-overlay{display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:1rem;}</p>
+<p dir="rtl" class="p1">.modal-overlay.open{display:flex;}</p>
+<p dir="rtl" class="p1">.modal{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:2.5rem;max-width:520px;width:100%;position:relative;animation:modalIn .3s ease;max-height:90vh;overflow-y:auto;}</p>
+<p dir="rtl" class="p1">@keyframes modalIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}</p>
+<p dir="rtl" class="p1">.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--muted);font-size:1.5rem;cursor:pointer;line-height:1;transition:color .2s;}</p>
+<p dir="rtl" class="p1">.modal-close:hover{color:var(--text);}</p>
+<p dir="rtl" class="p1">.modal h3{font-size:1.6rem;color:var(--cream);margin-bottom:.5rem;}</p>
+<p dir="rtl" class="p1">.modal-sub{font-size:.9rem;color:var(--muted);margin-bottom:2rem;font-style:italic;}</p>
+<p dir="rtl" class="p1">.modal-success{text-align:center;padding:1.5rem 0;}</p>
+<p dir="rtl" class="p1">.success-icon{font-size:3.5rem;margin-bottom:1rem;}</p>
+<p dir="rtl" class="p1">.success-title{font-size:1.6rem;color:var(--amber);margin-bottom:.75rem;}</p>
+<p dir="rtl" class="p1">.success-box{background:rgba(232,168,64,.08);border:1px solid rgba(232,168,64,.2);border-radius:12px;padding:1.5rem;margin:1.25rem 0;text-align:left;}</p>
+<p dir="rtl" class="p1">.success-box-label{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);margin-bottom:.75rem;font-weight:500;}</p>
+<p dir="rtl" class="p1">.success-detail{font-size:.875rem;color:var(--muted);line-height:1.9;}</p>
+<p dir="rtl" class="p1">.success-msg{font-size:.9rem;color:var(--muted);line-height:1.75;margin-top:1rem;text-align:left;}</p>
+<p dir="rtl" class="p1">.success-msg strong{color:var(--cream);}</p>
+<p dir="rtl" class="p1">/* ABOUT MODAL */</p>
+<p dir="rtl" class="p1">.about-modal-body .about-quote{font-family:'Playfair Display',serif;font-size:1.4rem;font-style:italic;color:var(--cream);line-height:1.4;margin-bottom:1.5rem;}</p>
+<p dir="rtl" class="p1">.about-modal-body .about-quote span{color:var(--amber);}</p>
+<p dir="rtl" class="p1">.about-modal-body .about-text{font-size:.9rem;color:var(--muted);line-height:1.85;margin-bottom:1.25rem;}</p>
+<p dir="rtl" class="p1">.about-badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.25rem;}</p>
+<p dir="rtl" class="p1">.about-badge{font-size:.75rem;background:rgba(74,124,95,.15);border:1px solid rgba(74,124,95,.3);color:#7ec99a;padding:.35rem .85rem;border-radius:50px;}</p>
+<p dir="rtl" class="p1">/* RESPONSIVE */</p>
+<p dir="rtl" class="p1">@media(max-width:900px){</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>.delivery-grid,.booking-grid{grid-template-columns:1fr;}</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>.gallery-grid{grid-template-columns:repeat(2,1fr);}</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>.gallery-item:nth-child(1){grid-column:span 2;min-height:240px;}</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>.gallery-item:nth-child(5){grid-column:span 1;}</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>.fun-grid{grid-template-columns:1fr 1fr;}</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>.fun-card:first-child{grid-column:span 2;}</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>.reviews-grid{grid-template-columns:1fr 1fr;}</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>.included-grid{grid-template-columns:repeat(2,1fr);}</p>
+<p dir="rtl" class="p1">}</p>
+<p dir="rtl" class="p1">@media(max-width:640px){</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>nav{padding:1rem 1.25rem;}</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>.nav-links{display:none;}</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>.hamburger{display:flex;}</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>section{padding:4rem 1.25rem;}</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>.gallery-grid{grid-template-columns:1fr;}</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>.gallery-item:nth-child(1),.gallery-item:nth-child(5){grid-column:span 1;}</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>.fun-grid,.reviews-grid,.included-grid{grid-template-columns:1fr;}</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>.fun-card:first-child{grid-column:span 1;}</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>.form-row{grid-template-columns:1fr;}</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>.hero-ctas,.booknow-btns{flex-direction:column;align-items:center;}</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>.campers-grid,.addons-grid{grid-template-columns:1fr;}</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>.contact-field-row{flex-direction:column;}</p>
+<p dir="rtl" class="p1">}</p>
+<p dir="rtl" class="p1">&lt;/style&gt;</p>
+<p dir="rtl" class="p1">&lt;/head&gt;</p>
+<p dir="rtl" class="p1">&lt;body&gt;</p>
+<p dir="rtl" class="p2"><br></p>
+<p dir="rtl" class="p1">&lt;!-- NAV --&gt;</p>
+<p dir="rtl" class="p1">&lt;nav&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;a href="#hero" class="nav-logo"&gt;Legacy Rentals&lt;/a&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;div class="nav-links"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;a href="#campers"&gt;Campers&lt;/a&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;a href="#included"&gt;What's Included&lt;/a&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;a href="#delivery"&gt;Delivery&lt;/a&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;a href="#reviews"&gt;Reviews&lt;/a&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;a href="#faq"&gt;FAQ&lt;/a&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;a href="#" onclick="openAbout(event)"&gt;About&lt;/a&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;a href="#contact"&gt;Contact&lt;/a&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;button class="nav-book-btn" onclick="openModal()"&gt;&amp;#x1F3D5; Book Now&lt;/button&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;button class="hamburger" onclick="toggleMenu()" aria-label="Menu"&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/button&gt;</p>
+<p dir="rtl" class="p1">&lt;/nav&gt;</p>
+<p dir="rtl" class="p1">&lt;div class="mobile-menu" id="mobileMenu"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;a href="#campers" onclick="toggleMenu()"&gt;Campers&lt;/a&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;a href="#included" onclick="toggleMenu()"&gt;What's Included&lt;/a&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;a href="#delivery" onclick="toggleMenu()"&gt;Delivery&lt;/a&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;a href="#reviews" onclick="toggleMenu()"&gt;Reviews&lt;/a&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;a href="#faq" onclick="toggleMenu()"&gt;FAQ&lt;/a&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;a href="#" onclick="openAbout(event);toggleMenu()"&gt;About&lt;/a&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;a href="#contact" onclick="toggleMenu()"&gt;Contact&lt;/a&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;button class="btn-primary" onclick="toggleMenu();openModal()"&gt;Book Now&lt;/button&gt;</p>
+<p dir="rtl" class="p1">&lt;/div&gt;</p>
+<p dir="rtl" class="p2"><br></p>
+<p dir="rtl" class="p1">&lt;!-- HERO --&gt;</p>
+<p dir="rtl" class="p1">&lt;section id="hero"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;div class="hero-scene"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="sky-layer"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="stars-layer"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="moon"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;svg style="position:absolute;bottom:0;left:0;width:100%;height:52%;pointer-events:none;" preserveAspectRatio="none" viewBox="0 0 1440 420" xmlns="http://www.w3.org/2000/svg"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;defs&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;linearGradient id="lakeGrad" x1="0" y1="0" x2="0" y2="1"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">          </span>&lt;stop offset="0%" stop-color="rgba(8,28,50,0.7)"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">          </span>&lt;stop offset="100%" stop-color="rgba(5,18,32,0.9)"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;/linearGradient&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;/defs&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;!-- back hill --&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;path d="M0 290 Q200 255 400 275 Q600 295 800 268 Q1000 242 1200 272 Q1350 290 1440 278 L1440 420 L0 420 Z" fill="#0a1208"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;!-- lake band --&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;path d="M0 268 Q360 252 720 265 Q1080 278 1440 262 L1440 302 Q1080 318 720 305 Q360 292 0 308 Z" fill="url(#lakeGrad)"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;!-- moon shimmer on lake --&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;ellipse cx="1150" cy="285" rx="55" ry="6" fill="rgba(255,235,120,0.1)"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;ellipse cx="1150" cy="290" rx="30" ry="3" fill="rgba(255,235,120,0.07)"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;!-- foreground hill --&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;path d="M0 318 Q200 298 400 312 Q600 326 800 308 Q1000 290 1200 314 Q1350 328 1440 316 L1440 420 L0 420 Z" fill="#070e06"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;!-- corn stalks row 1 --&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;g fill="#050c04"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M0,380 Q3,345 6,355 Q9,330 12,345 Q15,325 18,340 L18,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M20,380 Q23,342 26,354 Q29,328 32,344 Q35,322 38,338 L38,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M40,380 Q43,346 46,357 Q49,332 52,347 Q55,326 58,341 L58,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M60,380 Q63,343 66,354 Q69,329 72,344 Q75,323 78,339 L78,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M80,380 Q83,347 86,358 Q89,333 92,348 Q95,327 98,342 L98,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M100,380 Q103,344 106,355 Q109,330 112,345 Q115,324 118,340 L118,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M120,380 Q123,346 126,357 Q129,332 132,347 Q135,326 138,341 L138,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M140,380 Q143,343 146,354 Q149,329 152,344 Q155,323 158,339 L158,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M160,380 Q163,347 166,358 Q169,333 172,348 Q175,327 178,342 L178,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M180,380 Q183,344 186,355 Q189,330 192,345 Q195,324 198,340 L198,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M200,380 Q203,346 206,357 Q209,332 212,347 Q215,326 218,341 L218,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M220,380 Q223,343 226,354 Q229,329 232,344 Q235,323 238,339 L238,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M240,380 Q243,347 246,358 Q249,333 252,348 Q255,327 258,342 L258,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M260,380 Q263,344 266,355 Q269,330 272,345 Q275,324 278,340 L278,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M280,380 Q283,346 286,357 Q289,332 292,347 Q295,326 298,341 L298,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M300,380 Q303,343 306,354 Q309,329 312,344 Q315,323 318,339 L318,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M320,380 Q323,347 326,358 Q329,333 332,348 Q335,327 338,342 L338,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M340,380 Q343,344 346,355 Q349,330 352,345 Q355,324 358,340 L358,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M360,380 Q363,346 366,357 Q369,332 372,347 Q375,326 378,341 L378,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M380,380 Q383,343 386,354 Q389,329 392,344 Q395,323 398,339 L398,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M400,380 Q403,347 406,358 Q409,333 412,348 Q415,327 418,342 L418,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M420,380 Q423,344 426,355 Q429,330 432,345 Q435,324 438,340 L438,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M440,380 Q443,346 446,357 Q449,332 452,347 Q455,326 458,341 L458,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M460,380 Q463,343 466,354 Q469,329 472,344 Q475,323 478,339 L478,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M480,380 Q483,347 486,358 Q489,333 492,348 Q495,327 498,342 L498,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M500,380 Q503,344 506,355 Q509,330 512,345 Q515,324 518,340 L518,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M520,380 Q523,346 526,357 Q529,332 532,347 Q535,326 538,341 L538,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M540,380 Q543,343 546,354 Q549,329 552,344 Q555,323 558,339 L558,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M560,380 Q563,347 566,358 Q569,333 572,348 Q575,327 578,342 L578,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M580,380 Q583,344 586,355 Q589,330 592,345 Q595,324 598,340 L598,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M600,380 Q603,346 606,357 Q609,332 612,347 Q615,326 618,341 L618,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M620,380 Q623,343 626,354 Q629,329 632,344 Q635,323 638,339 L638,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M640,380 Q643,347 646,358 Q649,333 652,348 Q655,327 658,342 L658,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M660,380 Q663,344 666,355 Q669,330 672,345 Q675,324 678,340 L678,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M680,380 Q683,346 686,357 Q689,332 692,347 Q695,326 698,341 L698,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M700,380 Q703,343 706,354 Q709,329 712,344 Q715,323 718,339 L718,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M720,380 Q723,347 726,358 Q729,333 732,348 Q735,327 738,342 L738,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M740,380 Q743,344 746,355 Q749,330 752,345 Q755,324 758,340 L758,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M760,380 Q763,346 766,357 Q769,332 772,347 Q775,326 778,341 L778,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M780,380 Q783,343 786,354 Q789,329 792,344 Q795,323 798,339 L798,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M800,380 Q803,347 806,358 Q809,333 812,348 Q815,327 818,342 L818,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M820,380 Q823,344 826,355 Q829,330 832,345 Q835,324 838,340 L838,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M840,380 Q843,346 846,357 Q849,332 852,347 Q855,326 858,341 L858,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M860,380 Q863,343 866,354 Q869,329 872,344 Q875,323 878,339 L878,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M880,380 Q883,347 886,358 Q889,333 892,348 Q895,327 898,342 L898,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M900,380 Q903,344 906,355 Q909,330 912,345 Q915,324 918,340 L918,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M920,380 Q923,346 926,357 Q929,332 932,347 Q935,326 938,341 L938,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M940,380 Q943,343 946,354 Q949,329 952,344 Q955,323 958,339 L958,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M960,380 Q963,347 966,358 Q969,333 972,348 Q975,327 978,342 L978,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M980,380 Q983,344 986,355 Q989,330 992,345 Q995,324 998,340 L998,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M1000,380 Q1003,346 1006,357 Q1009,332 1012,347 Q1015,326 1018,341 L1018,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M1020,380 Q1023,343 1026,354 Q1029,329 1032,344 Q1035,323 1038,339 L1038,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M1040,380 Q1043,347 1046,358 Q1049,333 1052,348 Q1055,327 1058,342 L1058,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M1060,380 Q1063,344 1066,355 Q1069,330 1072,345 Q1075,324 1078,340 L1078,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M1080,380 Q1083,346 1086,357 Q1089,332 1092,347 Q1095,326 1098,341 L1098,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M1100,380 Q1103,343 1106,354 Q1109,329 1112,344 Q1115,323 1118,339 L1118,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M1120,380 Q1123,347 1126,358 Q1129,333 1132,348 Q1135,327 1138,342 L1138,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M1140,380 Q1143,344 1146,355 Q1149,330 1152,345 Q1155,324 1158,340 L1158,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M1160,380 Q1163,346 1166,357 Q1169,332 1172,347 Q1175,326 1178,341 L1178,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M1180,380 Q1183,343 1186,354 Q1189,329 1192,344 Q1195,323 1198,339 L1198,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M1200,380 Q1203,347 1206,358 Q1209,333 1212,348 Q1215,327 1218,342 L1218,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M1220,380 Q1223,344 1226,355 Q1229,330 1232,345 Q1235,324 1238,340 L1238,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M1240,380 Q1243,346 1246,357 Q1249,332 1252,347 Q1255,326 1258,341 L1258,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M1260,380 Q1263,343 1266,354 Q1269,329 1272,344 Q1275,323 1278,339 L1278,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M1280,380 Q1283,347 1286,358 Q1289,333 1292,348 Q1295,327 1298,342 L1298,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M1300,380 Q1303,344 1306,355 Q1309,330 1312,345 Q1315,324 1318,340 L1318,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M1320,380 Q1323,346 1326,357 Q1329,332 1332,347 Q1335,326 1338,341 L1338,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M1340,380 Q1343,343 1346,354 Q1349,329 1352,344 Q1355,323 1358,339 L1358,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M1360,380 Q1363,347 1366,358 Q1369,333 1372,348 Q1375,327 1378,342 L1378,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M1380,380 Q1383,344 1386,355 Q1389,330 1392,345 Q1395,324 1398,340 L1398,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M1400,380 Q1403,346 1406,357 Q1409,332 1412,347 Q1415,326 1418,341 L1418,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;path d="M1420,380 Q1423,343 1426,354 Q1429,329 1432,344 Q1435,323 1438,339 L1438,380Z"/&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;/g&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;/svg&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="fireflies"&gt;&lt;div class="ff"&gt;&lt;/div&gt;&lt;div class="ff"&gt;&lt;/div&gt;&lt;div class="ff"&gt;&lt;/div&gt;&lt;div class="ff"&gt;&lt;/div&gt;&lt;div class="ff"&gt;&lt;/div&gt;&lt;div class="ff"&gt;&lt;/div&gt;&lt;div class="ff"&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="hero-overlay"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;div class="hero-content"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="hero-eyebrow"&gt;Iowa's Premier RV Rental Experience&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;h1 class="hero-title"&gt;Make &lt;em&gt;Memories&lt;/em&gt;&lt;br&gt;That Last Forever&lt;/h1&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;p class="hero-subtitle"&gt;Pack light, dream big, and hit the road — Legacy Rentals delivers your home away from home right to your Iowa campsite.&lt;/p&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="hero-ctas"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn-primary btn-big btn-big-amber" onclick="openModal()"&gt;Reserve Your Adventure&lt;/button&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;a href="#campers" class="btn-outline btn-big"&gt;See Our Campers&lt;/a&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="hero-scroll"&gt;&lt;div class="scroll-line"&gt;&lt;/div&gt;&lt;span&gt;Scroll to explore&lt;/span&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1">&lt;/section&gt;</p>
+<p dir="rtl" class="p2"><br></p>
+<p dir="rtl" class="p1">&lt;!-- CAMPERS --&gt;</p>
+<p dir="rtl" class="p1">&lt;section id="campers"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-inner"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;span class="section-label"&gt;Our Fleet&lt;/span&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;h2 class="section-title"&gt;The Perfect Camper&lt;br&gt;for Every Adventure&lt;/h2&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="divider"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;p class="section-sub"&gt;Whether it's just the two of you under the stars or the whole crew needs room to roam — we've got your home away from home.&lt;/p&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="campers-grid"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="camper-card"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="camper-img camper-img-couples"&gt;&lt;span class="camper-img-icon"&gt;&amp;#x1F492;&lt;/span&gt;&lt;span class="camper-badge"&gt;Most Popular&lt;/span&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="camper-body"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">          </span>&lt;div class="camper-type"&gt;Couples Getaway&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">          </span>&lt;h3 class="camper-name"&gt;The Sweethearts Suite&lt;/h3&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">          </span>&lt;p class="camper-desc"&gt;Cozy, intimate, and designed for two. Queen bed, private bathroom, full kitchen. Perfect for romantic weekends or a quiet escape for just the two of you.&lt;/p&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">          </span>&lt;div class="camper-features"&gt;&lt;span class="feature-tag"&gt;Queen Bed&lt;/span&gt;&lt;span class="feature-tag"&gt;Full Bath&lt;/span&gt;&lt;span class="feature-tag"&gt;Full Kitchen&lt;/span&gt;&lt;span class="feature-tag"&gt;AC/Heat&lt;/span&gt;&lt;span class="feature-tag"&gt;Smart TV&lt;/span&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">          </span>&lt;div class="camper-footer"&gt;&lt;div class="camper-price"&gt;$149 &lt;span&gt;/ night&lt;/span&gt;&lt;/div&gt;&lt;button class="book-card-btn" onclick="openModal()"&gt;Book Now&lt;/button&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="camper-card"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="camper-img camper-img-bunkhouse"&gt;&lt;span class="camper-img-icon"&gt;&amp;#x1F6CF;&lt;/span&gt;&lt;span class="camper-badge"&gt;Best for Families&lt;/span&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="camper-body"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">          </span>&lt;div class="camper-type"&gt;Bunkhouse&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">          </span>&lt;h3 class="camper-name"&gt;The Family Lodge&lt;/h3&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">          </span>&lt;p class="camper-desc"&gt;Room for the whole crew! Bunk beds for the kiddos, master suite for the adults, and enough space to keep everyone happy from sunup to sundown.&lt;/p&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">          </span>&lt;div class="camper-features"&gt;&lt;span class="feature-tag"&gt;Bunk Beds&lt;/span&gt;&lt;span class="feature-tag"&gt;Master Suite&lt;/span&gt;&lt;span class="feature-tag"&gt;Full Bath&lt;/span&gt;&lt;span class="feature-tag"&gt;Dinette&lt;/span&gt;&lt;span class="feature-tag"&gt;Outdoor Kitchen&lt;/span&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">          </span>&lt;div class="camper-footer"&gt;&lt;div class="camper-price"&gt;$199 &lt;span&gt;/ night&lt;/span&gt;&lt;/div&gt;&lt;button class="book-card-btn" onclick="openModal()"&gt;Book Now&lt;/button&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1">&lt;/section&gt;</p>
+<p dir="rtl" class="p2"><br></p>
+<p dir="rtl" class="p1">&lt;!-- WHATS INCLUDED --&gt;</p>
+<p dir="rtl" class="p1">&lt;section id="included"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-inner"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;span class="section-label"&gt;Everything You Need&lt;/span&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;h2 class="section-title"&gt;Fully Stocked &amp;amp; Ready to Roll&lt;/h2&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="divider"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;p class="section-sub"&gt;Every rental comes loaded with the essentials so you can show up empty-handed and leave with a heart full of memories.&lt;/p&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="included-grid"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="included-card"&gt;&lt;div class="ic-icon"&gt;&amp;#x1F6CF;&lt;/div&gt;&lt;div class="ic-title"&gt;Bedroom &amp;amp; Linens&lt;/div&gt;&lt;ul class="ic-list"&gt;&lt;li&gt;Fresh bed sheets &amp;amp; pillowcases&lt;/li&gt;&lt;li&gt;Pillows (one per guest)&lt;/li&gt;&lt;li&gt;Blankets &amp;amp; extra throw&lt;/li&gt;&lt;li&gt;Mattress protector&lt;/li&gt;&lt;li&gt;Bunk bedding for kids&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="included-card"&gt;&lt;div class="ic-icon"&gt;&amp;#x1F373;&lt;/div&gt;&lt;div class="ic-title"&gt;Kitchen Essentials&lt;/div&gt;&lt;ul class="ic-list"&gt;&lt;li&gt;Pots &amp;amp; pans (full set)&lt;/li&gt;&lt;li&gt;Plates, bowls &amp;amp; cups&lt;/li&gt;&lt;li&gt;Utensils &amp;amp; silverware&lt;/li&gt;&lt;li&gt;Cutting board &amp;amp; knives&lt;/li&gt;&lt;li&gt;Coffee maker &amp;amp; filters&lt;/li&gt;&lt;li&gt;Dish soap &amp;amp; sponge&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="included-card"&gt;&lt;div class="ic-icon"&gt;&amp;#x1F6BF;&lt;/div&gt;&lt;div class="ic-title"&gt;Bathroom Supplies&lt;/div&gt;&lt;ul class="ic-list"&gt;&lt;li&gt;Toilet paper (full supply)&lt;/li&gt;&lt;li&gt;Hand soap&lt;/li&gt;&lt;li&gt;Bath towels per guest&lt;/li&gt;&lt;li&gt;Hand towels&lt;/li&gt;&lt;li&gt;Trash bags&lt;/li&gt;&lt;li&gt;RV-safe toilet chemicals&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="included-card"&gt;&lt;div class="ic-icon"&gt;&amp;#x1F4A1;&lt;/div&gt;&lt;div class="ic-title"&gt;Comfort &amp;amp; Convenience&lt;/div&gt;&lt;ul class="ic-list"&gt;&lt;li&gt;AC &amp;amp; heat (all units)&lt;/li&gt;&lt;li&gt;Smart TV with streaming&lt;/li&gt;&lt;li&gt;Outdoor awning&lt;/li&gt;&lt;li&gt;Water &amp;amp; sewer hookup kit&lt;/li&gt;&lt;li&gt;Outdoor doormat&lt;/li&gt;&lt;li&gt;Surge protector&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="included-card"&gt;&lt;div class="ic-icon"&gt;&amp;#x1F3D5;&lt;/div&gt;&lt;div class="ic-title"&gt;Outdoor Setup&lt;/div&gt;&lt;ul class="ic-list"&gt;&lt;li&gt;2 camp chairs&lt;/li&gt;&lt;li&gt;Outdoor welcome mat&lt;/li&gt;&lt;li&gt;Leveling blocks&lt;/li&gt;&lt;li&gt;Hose &amp;amp; water connections&lt;/li&gt;&lt;li&gt;Electric hookup cord (30 amp)&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="included-card"&gt;&lt;div class="ic-icon"&gt;&amp;#x1FA79;&lt;/div&gt;&lt;div class="ic-title"&gt;Safety &amp;amp; First Aid&lt;/div&gt;&lt;ul class="ic-list"&gt;&lt;li&gt;First aid kit&lt;/li&gt;&lt;li&gt;Fire extinguisher&lt;/li&gt;&lt;li&gt;Smoke &amp;amp; CO detector&lt;/li&gt;&lt;li&gt;Flashlight &amp;amp; batteries&lt;/li&gt;&lt;li&gt;Emergency contact card&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1">&lt;/section&gt;</p>
+<p dir="rtl" class="p2"><br></p>
+<p dir="rtl" class="p1">&lt;!-- DELIVERY --&gt;</p>
+<p dir="rtl" class="p1">&lt;section id="delivery"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-inner"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;span class="section-label"&gt;White Glove Service&lt;/span&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;h2 class="section-title"&gt;We Bring the Campsite to &lt;em style="color:var(--amber)"&gt;You&lt;/em&gt;&lt;/h2&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="divider"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="delivery-grid"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;p class="section-sub" style="margin-bottom:2rem;"&gt;Skip the towing, skip the stress. We deliver, set up, and level your camper — so all you have to do is show up and start making memories.&lt;/p&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="delivery-steps"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">          </span>&lt;div class="step"&gt;&lt;div class="step-num"&gt;1&lt;/div&gt;&lt;div&gt;&lt;div class="step-title"&gt;Book Online&lt;/div&gt;&lt;div class="step-desc"&gt;Choose your dates, select your camper, pick your add-ons. Done in minutes.&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">          </span>&lt;div class="step"&gt;&lt;div class="step-num"&gt;2&lt;/div&gt;&lt;div&gt;&lt;div class="step-title"&gt;We Deliver &amp;amp; Set Up&lt;/div&gt;&lt;div class="step-desc"&gt;We haul your camper to any Iowa campsite and get everything perfectly level and connected.&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">          </span>&lt;div class="step"&gt;&lt;div class="step-num"&gt;3&lt;/div&gt;&lt;div&gt;&lt;div class="step-title"&gt;You Just Show Up&lt;/div&gt;&lt;div class="step-desc"&gt;Arrive and find your home away from home completely ready. Just walk in.&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">          </span>&lt;div class="step"&gt;&lt;div class="step-num"&gt;4&lt;/div&gt;&lt;div&gt;&lt;div class="step-title"&gt;We Pick It Up&lt;/div&gt;&lt;div class="step-desc"&gt;When your adventure ends, we return and handle all the teardown. Zero hassle.&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="delivery-visual"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="delivery-icon-big"&gt;&amp;#x1F69C;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="delivery-tagline"&gt;"From our driveway to your campfire"&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div style="margin-top:1.5rem;font-size:.85rem;color:var(--muted);line-height:1.7;"&gt;Serving campgrounds, private land, farms, and backyards all across Iowa.&lt;br&gt;Delivery radius &amp;amp; fees vary by distance.&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1">&lt;/section&gt;</p>
+<p dir="rtl" class="p2"><br></p>
+<p dir="rtl" class="p1">&lt;!-- FAMILY FUN --&gt;</p>
+<p dir="rtl" class="p1">&lt;section id="family"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-inner"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;span class="section-label"&gt;Fun for Everyone&lt;/span&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;h2 class="section-title"&gt;Adventures the Whole Family Will Love&lt;/h2&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="divider"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;p class="section-sub"&gt;Camping is for everybody — from the tiniest toddler to grandma and grandpa. Legacy makes it easy, comfortable, and downright unforgettable.&lt;/p&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="fun-grid"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="fun-card"&gt;&lt;div class="fun-emoji"&gt;&amp;#x1F525;&lt;/div&gt;&lt;h3&gt;Campfire Nights You'll Never Forget&lt;/h3&gt;&lt;p&gt;S'mores, ghost stories, and stargazing from the Iowa heartland. No city lights, just a sky full of stars and a fire full of memories.&lt;/p&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="fun-card"&gt;&lt;div class="fun-emoji"&gt;&amp;#x1F3CA;&lt;/div&gt;&lt;h3&gt;Lake Days&lt;/h3&gt;&lt;p&gt;Set up near Iowa's beautiful lakes and rivers. Fish, swim, or just float.&lt;/p&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="fun-card"&gt;&lt;div class="fun-emoji"&gt;&amp;#x1F333;&lt;/div&gt;&lt;h3&gt;Nature &amp;amp; Trails&lt;/h3&gt;&lt;p&gt;Explore Iowa's gorgeous parks and trails steps from your camper door.&lt;/p&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="fun-card"&gt;&lt;div class="fun-emoji"&gt;&amp;#x1F3AE;&lt;/div&gt;&lt;h3&gt;Rainy Day Ready&lt;/h3&gt;&lt;p&gt;Smart TV, games, and cozy beds mean rainy days are still great days.&lt;/p&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="fun-card"&gt;&lt;div class="fun-emoji"&gt;&amp;#x1F373;&lt;/div&gt;&lt;h3&gt;Cook Together&lt;/h3&gt;&lt;p&gt;Full kitchens mean family breakfasts, cookouts, and late-night snacks.&lt;/p&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1">&lt;/section&gt;</p>
+<p dir="rtl" class="p2"><br></p>
+<p dir="rtl" class="p1">&lt;!-- ADD-ONS --&gt;</p>
+<p dir="rtl" class="p1">&lt;section id="addons"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-inner"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;span class="section-label"&gt;Extras &amp;amp; Add-Ons&lt;/span&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;h2 class="section-title"&gt;Level Up Your Trip&lt;/h2&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="divider"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;p class="section-sub"&gt;Make your rental feel like a full resort experience. Add these extras when you book.&lt;/p&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="addons-grid"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="addon-card"&gt;&lt;div class="addon-icon"&gt;&amp;#x1F3D5;&lt;/div&gt;&lt;div class="addon-name"&gt;Camp Kit Deluxe&lt;/div&gt;&lt;div class="addon-desc"&gt;Chairs, fire pit, starter kit, lanterns, and s'mores supplies.&lt;/div&gt;&lt;div class="addon-price"&gt;+ $49 / trip&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="addon-card"&gt;&lt;div class="addon-icon"&gt;&amp;#x1F6F6;&lt;/div&gt;&lt;div class="addon-name"&gt;Kayak Rental&lt;/div&gt;&lt;div class="addon-desc"&gt;Single or tandem kayaks dropped right to your site.&lt;/div&gt;&lt;div class="addon-price"&gt;+ $35 / day&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="addon-card"&gt;&lt;div class="addon-icon"&gt;&amp;#x1F37D;&lt;/div&gt;&lt;div class="addon-name"&gt;Camp Chef Package&lt;/div&gt;&lt;div class="addon-desc"&gt;Pre-stocked fridge with breakfasts, dinners, and snacks.&lt;/div&gt;&lt;div class="addon-price"&gt;+ $79 / trip&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="addon-card"&gt;&lt;div class="addon-icon"&gt;&amp;#x1F476;&lt;/div&gt;&lt;div class="addon-name"&gt;Little Explorers Kit&lt;/div&gt;&lt;div class="addon-desc"&gt;Kids' outdoor adventure pack — bug kits, fishing poles, nature journals.&lt;/div&gt;&lt;div class="addon-price"&gt;+ $29 / trip&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="addon-card"&gt;&lt;div class="addon-icon"&gt;&amp;#x1F48E;&lt;/div&gt;&lt;div class="addon-name"&gt;Romance Package&lt;/div&gt;&lt;div class="addon-desc"&gt;String lights, flowers, wine glasses, and a charcuterie board on arrival.&lt;/div&gt;&lt;div class="addon-price"&gt;+ $59 / trip&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="addon-card"&gt;&lt;div class="addon-icon"&gt;&amp;#x1F4F6;&lt;/div&gt;&lt;div class="addon-name"&gt;Starlink WiFi&lt;/div&gt;&lt;div class="addon-desc"&gt;Fast satellite internet when you need to stay connected, even off-grid.&lt;/div&gt;&lt;div class="addon-price"&gt;+ $25 / day&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="addon-card"&gt;&lt;div class="addon-icon"&gt;&amp;#x1F3B8;&lt;/div&gt;&lt;div class="addon-name"&gt;Party Deck&lt;/div&gt;&lt;div class="addon-desc"&gt;Outdoor rug, string lights, portable speaker, and folding table setup.&lt;/div&gt;&lt;div class="addon-price"&gt;+ $39 / trip&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="addon-card"&gt;&lt;div class="addon-icon"&gt;&amp;#x1F415;&lt;/div&gt;&lt;div class="addon-name"&gt;Pet-Friendly Add-On&lt;/div&gt;&lt;div class="addon-desc"&gt;Dog bed, bowls, and a cleanup kit so your furry crew is welcome too.&lt;/div&gt;&lt;div class="addon-price"&gt;+ $19 / trip&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1">&lt;/section&gt;</p>
+<p dir="rtl" class="p2"><br></p>
+<p dir="rtl" class="p1">&lt;!-- REVIEWS --&gt;</p>
+<p dir="rtl" class="p1">&lt;section id="reviews"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-inner"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;span class="section-label"&gt;Client Love&lt;/span&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;h2 class="section-title"&gt;What Our Guests Are Saying&lt;/h2&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="divider"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;p class="section-sub"&gt;Real words from real families who hit the road with Legacy Rentals — and came home with stories to tell for years.&lt;/p&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="reviews-grid"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="review-card"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="review-stars"&gt;&amp;#x2605;&amp;#x2605;&amp;#x2605;&amp;#x2605;&amp;#x2605;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="review-text"&gt;We booked the Sweethearts Suite for our anniversary and it was absolutely perfect. Everything was spotless, the bed was incredibly comfortable, and having it delivered right to our campsite meant we could just focus on each other. We didn't have to lift a finger. Truly magical.&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="review-author"&gt;&lt;div class="review-avatar"&gt;S&lt;/div&gt;&lt;div&gt;&lt;div class="review-name"&gt;Sarah &amp;amp; Mike T.&lt;/div&gt;&lt;div class="review-location"&gt;Des Moines, Iowa&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="review-card"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="review-stars"&gt;&amp;#x2605;&amp;#x2605;&amp;#x2605;&amp;#x2605;&amp;#x2605;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="review-text"&gt;Four kids, two adults, one bunkhouse camper — and somehow everyone was happy! The Family Lodge had more space than we expected and the setup crew was so friendly. The kids are already asking when we can go back. Worth every penny.&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="review-author"&gt;&lt;div class="review-avatar"&gt;J&lt;/div&gt;&lt;div&gt;&lt;div class="review-name"&gt;The Johnson Family&lt;/div&gt;&lt;div class="review-location"&gt;Ankeny, Iowa&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="review-card"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="review-stars"&gt;&amp;#x2605;&amp;#x2605;&amp;#x2605;&amp;#x2605;&amp;#x2605;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="review-text"&gt;I was a first-time camper and honestly nervous. Legacy Rentals made it so easy — they walked us through everything on arrival. The camper had everything we needed, and the romance package was the most thoughtful touch ever. We're already planning our next trip!&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="review-author"&gt;&lt;div class="review-avatar"&gt;A&lt;/div&gt;&lt;div&gt;&lt;div class="review-name"&gt;Amanda R.&lt;/div&gt;&lt;div class="review-location"&gt;Iowa City, Iowa&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1">&lt;/section&gt;</p>
+<p dir="rtl" class="p2"><br></p>
+<p dir="rtl" class="p1">&lt;!-- GALLERY --&gt;</p>
+<p dir="rtl" class="p1">&lt;section id="gallery"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-inner"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;span class="section-label"&gt;Photo Gallery&lt;/span&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;h2 class="section-title"&gt;Moments Worth Framing&lt;/h2&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="divider"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;p class="section-sub"&gt;Replace these placeholders with real photos from your adventures on the road.&lt;/p&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="gallery-grid"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="gallery-item"&gt;&lt;div class="gallery-placeholder"&gt;&lt;div class="gp-icon"&gt;&amp;#x1F305;&lt;/div&gt;&lt;p&gt;Sunrise at the campsite&lt;/p&gt;&lt;/div&gt;&lt;div class="gallery-overlay"&gt;&lt;span class="gallery-overlay-text"&gt;Add Photo&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="gallery-item"&gt;&lt;div class="gallery-placeholder"&gt;&lt;div class="gp-icon"&gt;&amp;#x1F525;&lt;/div&gt;&lt;p&gt;Campfire nights&lt;/p&gt;&lt;/div&gt;&lt;div class="gallery-overlay"&gt;&lt;span class="gallery-overlay-text"&gt;Add Photo&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="gallery-item"&gt;&lt;div class="gallery-placeholder"&gt;&lt;div class="gp-icon"&gt;&amp;#x1F469;&amp;#x200D;&amp;#x1F467;&lt;/div&gt;&lt;p&gt;Family fun&lt;/p&gt;&lt;/div&gt;&lt;div class="gallery-overlay"&gt;&lt;span class="gallery-overlay-text"&gt;Add Photo&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="gallery-item"&gt;&lt;div class="gallery-placeholder"&gt;&lt;div class="gp-icon"&gt;&amp;#x1F305;&lt;/div&gt;&lt;p&gt;Golden hour&lt;/p&gt;&lt;/div&gt;&lt;div class="gallery-overlay"&gt;&lt;span class="gallery-overlay-text"&gt;Add Photo&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="gallery-item"&gt;&lt;div class="gallery-placeholder"&gt;&lt;div class="gp-icon"&gt;&amp;#x1F6D6;&lt;/div&gt;&lt;p&gt;The camper setup&lt;/p&gt;&lt;/div&gt;&lt;div class="gallery-overlay"&gt;&lt;span class="gallery-overlay-text"&gt;Add Photo&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="gallery-item"&gt;&lt;div class="gallery-placeholder"&gt;&lt;div class="gp-icon"&gt;&amp;#x2B50;&lt;/div&gt;&lt;p&gt;Stargazing&lt;/p&gt;&lt;/div&gt;&lt;div class="gallery-overlay"&gt;&lt;span class="gallery-overlay-text"&gt;Add Photo&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="gallery-item"&gt;&lt;div class="gallery-placeholder"&gt;&lt;div class="gp-icon"&gt;&amp;#x1F6F6;&lt;/div&gt;&lt;p&gt;Lake adventures&lt;/p&gt;&lt;/div&gt;&lt;div class="gallery-overlay"&gt;&lt;span class="gallery-overlay-text"&gt;Add Photo&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="gallery-item"&gt;&lt;div class="gallery-placeholder"&gt;&lt;div class="gp-icon"&gt;&amp;#x1F333;&lt;/div&gt;&lt;p&gt;Iowa trails&lt;/p&gt;&lt;/div&gt;&lt;div class="gallery-overlay"&gt;&lt;span class="gallery-overlay-text"&gt;Add Photo&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1">&lt;/section&gt;</p>
+<p dir="rtl" class="p2"><br></p>
+<p dir="rtl" class="p1">&lt;!-- BOOK NOW STRIP --&gt;</p>
+<p dir="rtl" class="p1">&lt;section id="booknow"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-inner" style="text-align:center;"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="hero-eyebrow" style="display:inline-block;margin-bottom:1.5rem;"&gt;Limited Dates Available&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;h2 class="booknow-title"&gt;Ready to Roll?&lt;/h2&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="booknow-sub"&gt;"The best time to go camping was last year. The second best time is right now."&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="booknow-btns"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn-big btn-big-amber" onclick="openModal()"&gt;&amp;#x1F3D5; Book Your Camper Now&lt;/button&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;a href="#campers" class="btn-big btn-big-outline"&gt;View All Campers&lt;/a&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1">&lt;/section&gt;</p>
+<p dir="rtl" class="p2"><br></p>
+<p dir="rtl" class="p1">&lt;!-- BOOKING FORM --&gt;</p>
+<p dir="rtl" class="p1">&lt;section id="booking"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-inner"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;span class="section-label"&gt;Reservations&lt;/span&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;h2 class="section-title"&gt;Book Your Escape&lt;/h2&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="divider"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="booking-grid"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="booking-info"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;Simple, Stress-Free Booking&lt;/h3&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;Fill out the form and we'll reach out within 24 hours to confirm your reservation, answer any questions, and handle all the details.&lt;/p&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="booking-features"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">          </span>&lt;div class="booking-feature"&gt;&lt;div class="booking-feature-dot"&gt;&lt;/div&gt;&lt;span&gt;No hidden fees — transparent pricing always&lt;/span&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">          </span>&lt;div class="booking-feature"&gt;&lt;div class="booking-feature-dot"&gt;&lt;/div&gt;&lt;span&gt;Free delivery within 25 miles&lt;/span&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">          </span>&lt;div class="booking-feature"&gt;&lt;div class="booking-feature-dot"&gt;&lt;/div&gt;&lt;span&gt;Full setup &amp;amp; teardown included&lt;/span&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">          </span>&lt;div class="booking-feature"&gt;&lt;div class="booking-feature-dot"&gt;&lt;/div&gt;&lt;span&gt;24/7 support during your stay&lt;/span&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">          </span>&lt;div class="booking-feature"&gt;&lt;div class="booking-feature-dot"&gt;&lt;/div&gt;&lt;span&gt;Pet-friendly options available&lt;/span&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">          </span>&lt;div class="booking-feature"&gt;&lt;div class="booking-feature-dot"&gt;&lt;/div&gt;&lt;span&gt;Add-ons customizable at booking&lt;/span&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="booking-form"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="form-title"&gt;Request a Reservation&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="form-row"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">          </span>&lt;div class="form-group"&gt;&lt;label&gt;First Name&lt;/label&gt;&lt;input type="text" id="fname" placeholder="Jane"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">          </span>&lt;div class="form-group"&gt;&lt;label&gt;Last Name&lt;/label&gt;&lt;input type="text" id="lname" placeholder="Smith"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="form-group"&gt;&lt;label&gt;Email Address&lt;/label&gt;&lt;input type="email" id="email" placeholder="jane@email.com"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="form-group"&gt;&lt;label&gt;Phone Number&lt;/label&gt;&lt;input type="tel" id="phone" placeholder="(515) 000-0000"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="form-row"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">          </span>&lt;div class="form-group"&gt;&lt;label&gt;Check-In Date&lt;/label&gt;&lt;input type="date" id="checkin"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">          </span>&lt;div class="form-group"&gt;&lt;label&gt;Check-Out Date&lt;/label&gt;&lt;input type="date" id="checkout"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="form-group"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;Camper Type&lt;/label&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">          </span>&lt;select id="campertype"&gt;&lt;option value=""&gt;Select a camper...&lt;/option&gt;&lt;option&gt;Sweethearts Suite — Couples ($149/night)&lt;/option&gt;&lt;option&gt;Family Lodge — Bunkhouse ($199/night)&lt;/option&gt;&lt;/select&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="form-group"&gt;&lt;label&gt;Campsite / Location&lt;/label&gt;&lt;input type="text" id="location" placeholder="Campground name or address"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="form-group"&gt;&lt;label&gt;Add-Ons &amp;amp; Notes&lt;/label&gt;&lt;textarea id="notes" placeholder="Let us know about any add-ons, special requests, or questions..."&gt;&lt;/textarea&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;button class="form-submit" onclick="submitForm()"&gt;Send Reservation Request &amp;#x2192;&lt;/button&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1">&lt;/section&gt;</p>
+<p dir="rtl" class="p2"><br></p>
+<p dir="rtl" class="p1">&lt;!-- FAQ --&gt;</p>
+<p dir="rtl" class="p1">&lt;section id="faq"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;div class="section-inner"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;span class="section-label"&gt;Questions Answered&lt;/span&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;h2 class="section-title"&gt;Frequently Asked Questions&lt;/h2&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="divider"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="faq-list"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="faq-item" onclick="toggleFaq(this)"&gt;&lt;div class="faq-q"&gt;&lt;span class="faq-q-text"&gt;How far in advance should I book?&lt;/span&gt;&lt;span class="faq-chevron"&gt;&amp;#x2303;&lt;/span&gt;&lt;/div&gt;&lt;div class="faq-a"&gt;We recommend booking at least 2–4 weeks in advance, especially for summer weekends and holidays. That said, we sometimes have last-minute availability — feel free to reach out and we'll do our best to accommodate you!&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="faq-item" onclick="toggleFaq(this)"&gt;&lt;div class="faq-q"&gt;&lt;span class="faq-q-text"&gt;How does delivery and setup work?&lt;/span&gt;&lt;span class="faq-chevron"&gt;&amp;#x2303;&lt;/span&gt;&lt;/div&gt;&lt;div class="faq-a"&gt;We haul your camper directly to your campsite, level it, connect utilities (water, electric, sewer), and do a full walkthrough with you before we leave. At the end of your stay, we return and handle all the teardown and pickup. You don't need any towing experience or equipment.&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="faq-item" onclick="toggleFaq(this)"&gt;&lt;div class="faq-q"&gt;&lt;span class="faq-q-text"&gt;What campgrounds do you serve?&lt;/span&gt;&lt;span class="faq-chevron"&gt;&amp;#x2303;&lt;/span&gt;&lt;/div&gt;&lt;div class="faq-a"&gt;We serve campgrounds, state parks, private land, farms, and backyards all across Iowa. Delivery fees vary by distance from our base location. Contact us for a specific delivery quote to your destination.&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="faq-item" onclick="toggleFaq(this)"&gt;&lt;div class="faq-q"&gt;&lt;span class="faq-q-text"&gt;Are pets allowed?&lt;/span&gt;&lt;span class="faq-chevron"&gt;&amp;#x2303;&lt;/span&gt;&lt;/div&gt;&lt;div class="faq-a"&gt;Yes! We love furry family members. Just add our Pet-Friendly Add-On ($19/trip) when booking and we'll have a dog bed, bowls, and a cleanup kit waiting. Please note pets must be house-trained and cannot be left unattended in the camper.&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="faq-item" onclick="toggleFaq(this)"&gt;&lt;div class="faq-q"&gt;&lt;span class="faq-q-text"&gt;What's your cancellation policy?&lt;/span&gt;&lt;span class="faq-chevron"&gt;&amp;#x2303;&lt;/span&gt;&lt;/div&gt;&lt;div class="faq-a"&gt;Cancellations made 14+ days before check-in receive a full refund. Cancellations 7–13 days out receive a 50% refund. Cancellations within 7 days are non-refundable, but we'll do our best to help you reschedule.&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="faq-item" onclick="toggleFaq(this)"&gt;&lt;div class="faq-q"&gt;&lt;span class="faq-q-text"&gt;Do I need any camping experience?&lt;/span&gt;&lt;span class="faq-chevron"&gt;&amp;#x2303;&lt;/span&gt;&lt;/div&gt;&lt;div class="faq-a"&gt;Not at all! We set everything up, walk you through how the camper works, and leave you with a welcome guide. We're also a phone call away if you have questions. First-timers are some of our favorite guests!&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="faq-item" onclick="toggleFaq(this)"&gt;&lt;div class="faq-q"&gt;&lt;span class="faq-q-text"&gt;What if something breaks during our stay?&lt;/span&gt;&lt;span class="faq-chevron"&gt;&amp;#x2303;&lt;/span&gt;&lt;/div&gt;&lt;div class="faq-a"&gt;We provide 24/7 support during your rental. If something mechanical goes wrong, call us immediately and we'll troubleshoot over the phone or come out if needed. We want your stay to be perfect — no matter what.&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="faq-item" onclick="toggleFaq(this)"&gt;&lt;div class="faq-q"&gt;&lt;span class="faq-q-text"&gt;Is a security deposit required?&lt;/span&gt;&lt;span class="faq-chevron"&gt;&amp;#x2303;&lt;/span&gt;&lt;/div&gt;&lt;div class="faq-a"&gt;Yes, a refundable security deposit is collected at booking. It is returned in full within 5 business days after your rental ends, provided the camper is in the same condition as delivered (normal wear and tear excepted).&lt;/div&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1">&lt;/section&gt;</p>
+<p dir="rtl" class="p2"><br></p>
+<p dir="rtl" class="p1">&lt;!-- CONTACT --&gt;</p>
+<p dir="rtl" class="p1">&lt;section id="contact"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;div class="contact-strip"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;Let's Connect&lt;/h2&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;p&gt;Have a question? Drop us your info and we'll be in touch.&lt;/p&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="contact-fields"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="contact-field-single"&gt;&lt;input type="tel" id="c-phone" placeholder="Your phone number"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="contact-field-row"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;input type="email" id="c-email" placeholder="Your email address"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;button class="contact-send-btn" onclick="sendContact()"&gt;Send&lt;/button&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div id="contact-confirm" style="display:none;margin-top:1.5rem;font-size:.9rem;color:var(--amber);font-style:italic;"&gt;Got it! We'll reach out to you soon. &amp;#x2764;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="contact-info-line"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="contact-info-item"&gt;&lt;strong&gt;Call or Text&lt;/strong&gt;(515) 000-0000&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="contact-info-item"&gt;&lt;strong&gt;Email&lt;/strong&gt;hello@legacyrentals.com&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="contact-info-item"&gt;&lt;strong&gt;Hours&lt;/strong&gt;Mon–Sun 8am–8pm CST&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1">&lt;/section&gt;</p>
+<p dir="rtl" class="p2"><br></p>
+<p dir="rtl" class="p1">&lt;footer&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;div class="footer-logo"&gt;Legacy Rentals&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;div class="footer-tagline"&gt;"Making memories, one campsite at a time."&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;div class="footer-links"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;a href="#campers"&gt;Campers&lt;/a&gt;&lt;a href="#included"&gt;What's Included&lt;/a&gt;&lt;a href="#delivery"&gt;Delivery&lt;/a&gt;&lt;a href="#addons"&gt;Add-Ons&lt;/a&gt;&lt;a href="#gallery"&gt;Gallery&lt;/a&gt;&lt;a href="#reviews"&gt;Reviews&lt;/a&gt;&lt;a href="#faq"&gt;FAQ&lt;/a&gt;&lt;a href="#booking"&gt;Book Now&lt;/a&gt;&lt;a href="#contact"&gt;Contact&lt;/a&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;div class="footer-copy"&gt;&amp;copy; 2025 Legacy Rentals — Iowa's Premier RV Camper Rental. All rights reserved.&lt;/div&gt;</p>
+<p dir="rtl" class="p1">&lt;/footer&gt;</p>
+<p dir="rtl" class="p2"><br></p>
+<p dir="rtl" class="p1">&lt;!-- BOOKING MODAL --&gt;</p>
+<p dir="rtl" class="p1">&lt;div class="modal-overlay" id="bookingModal"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;div class="modal"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;button class="modal-close" onclick="closeModal()"&gt;&amp;#x2715;&lt;/button&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;h3&gt;Reserve Your Adventure&lt;/h3&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="modal-sub"&gt;Fill out the quick form below and we'll confirm within 24 hours.&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div id="modalFormWrap"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="form-row"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="form-group"&gt;&lt;label&gt;First Name&lt;/label&gt;&lt;input type="text" id="m-fname" placeholder="Jane"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="form-group"&gt;&lt;label&gt;Last Name&lt;/label&gt;&lt;input type="text" id="m-lname" placeholder="Smith"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="form-group"&gt;&lt;label&gt;Email&lt;/label&gt;&lt;input type="email" id="m-email" placeholder="jane@email.com"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="form-group"&gt;&lt;label&gt;Phone&lt;/label&gt;&lt;input type="tel" id="m-phone" placeholder="(515) 000-0000"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="form-row"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="form-group"&gt;&lt;label&gt;Check-In&lt;/label&gt;&lt;input type="date" id="m-checkin"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="form-group"&gt;&lt;label&gt;Check-Out&lt;/label&gt;&lt;input type="date" id="m-checkout"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="form-group"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;label&gt;Camper Type&lt;/label&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;select id="m-camper"&gt;&lt;option value=""&gt;Select...&lt;/option&gt;&lt;option&gt;Sweethearts Suite — Couples ($149/night)&lt;/option&gt;&lt;option&gt;Family Lodge — Bunkhouse ($199/night)&lt;/option&gt;&lt;/select&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="form-group"&gt;&lt;label&gt;Campsite / Destination&lt;/label&gt;&lt;input type="text" id="m-location" placeholder="Campground name or address"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;button class="form-submit" onclick="submitModal()"&gt;Send Reservation Request &amp;#x2192;&lt;/button&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div id="modalSuccess" style="display:none;" class="modal-success"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="success-icon"&gt;&amp;#x1F3D5;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;h4 class="success-title"&gt;You're officially on your way!&lt;/h4&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="success-box"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="success-box-label"&gt;Your Booking Request&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;div class="success-detail" id="successDetail"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="success-msg"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>&lt;strong&gt;Thank you for your reservation with Legacy Rentals!&lt;/strong&gt; We're so excited to host your adventure.&lt;br&gt;&lt;br&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>A confirmation has been sent to your email and phone — please check your inbox and messages. A member of our team will reach out within &lt;strong&gt;24 hours&lt;/strong&gt; to finalize your booking and walk you through everything before your trip.&lt;br&gt;&lt;br&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">        </span>Get ready to make some incredible memories out there. &lt;strong&gt;We look forward to hosting you!&lt;/strong&gt; &amp;#x1F525;&amp;#x2764;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1">&lt;/div&gt;</p>
+<p dir="rtl" class="p2"><br></p>
+<p dir="rtl" class="p1">&lt;!-- ABOUT MODAL --&gt;</p>
+<p dir="rtl" class="p1">&lt;div class="modal-overlay" id="aboutModal"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;div class="modal"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;button class="modal-close" onclick="closeAbout()"&gt;&amp;#x2715;&lt;/button&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;span class="section-label" style="display:block;margin-bottom:.75rem;"&gt;Our Story&lt;/span&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;h3&gt;Born from a Love of the Open Road&lt;/h3&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div style="height:1px;background:var(--border);margin:1.25rem 0;"&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;div class="about-modal-body"&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="about-quote"&gt;"We don't just rent campers — we &lt;span&gt;rent experiences&lt;/span&gt;, and we love every minute of it."&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;p class="about-text"&gt;Hi, I'm [Your Name], an Iowa native with dirt under my boots and a campfire in my heart. I started Legacy Rentals because I believe everyone deserves the magic of waking up in nature — the sound of crickets, the smell of pine, and coffee brewed in the golden morning light.&lt;/p&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;p class="about-text"&gt;My family has been exploring Iowa's incredible outdoors for years, and I wanted to share that love with families, couples, and adventure-seekers across the state. Every camper in our fleet is personally inspected, spotlessly clean, and stocked with everything you need.&lt;/p&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;p class="about-text"&gt;When we're not setting up campsites, you'll find us exploring new trails, testing new s'mores recipes, and planning our next great adventure. This isn't just a business — it's our passion.&lt;/p&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">      </span>&lt;div class="about-badges"&gt;&lt;span class="about-badge"&gt;Iowa Native&lt;/span&gt;&lt;span class="about-badge"&gt;Family Owned&lt;/span&gt;&lt;span class="about-badge"&gt;Adventure Lover&lt;/span&gt;&lt;span class="about-badge"&gt;Trail Explorer&lt;/span&gt;&lt;span class="about-badge"&gt;Dog Lover&lt;/span&gt;&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p dir="rtl" class="p1">&lt;/div&gt;</p>
+<p dir="rtl" class="p2"><br></p>
+<p dir="rtl" class="p1">&lt;script&gt;</p>
+<p dir="rtl" class="p1">function openModal(){document.getElementById('bookingModal').classList.add('open');document.body.style.overflow='hidden';}</p>
+<p dir="rtl" class="p1">function closeModal(){document.getElementById('bookingModal').classList.remove('open');document.body.style.overflow='';document.getElementById('modalFormWrap').style.display='block';document.getElementById('modalSuccess').style.display='none';}</p>
+<p dir="rtl" class="p1">document.getElementById('bookingModal').addEventListener('click',function(e){if(e.target===this)closeModal();});</p>
+<p dir="rtl" class="p1">function openAbout(e){if(e)e.preventDefault();document.getElementById('aboutModal').classList.add('open');document.body.style.overflow='hidden';}</p>
+<p dir="rtl" class="p1">function closeAbout(){document.getElementById('aboutModal').classList.remove('open');document.body.style.overflow='';}</p>
+<p dir="rtl" class="p1">document.getElementById('aboutModal').addEventListener('click',function(e){if(e.target===this)closeAbout();});</p>
+<p dir="rtl" class="p1">function fmtDate(v){if(!v)return'';var p=v.split('-');return(p[1]||'')+'/'+(p[2]||'')+'/'+(p[0]||'');}</p>
+<p dir="rtl" class="p1">function buildDetail(fn,ln,email,phone,ci,co,camper,loc){</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>var name=(fn+' '+ln).trim()||'Guest';</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>var d='&lt;strong&gt;Name:&lt;/strong&gt; '+name+'&lt;br&gt;';</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>if(email)d+='&lt;strong&gt;Email:&lt;/strong&gt; '+email+'&lt;br&gt;';</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>if(phone)d+='&lt;strong&gt;Phone:&lt;/strong&gt; '+phone+'&lt;br&gt;';</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>if(ci)d+='&lt;strong&gt;Check-in:&lt;/strong&gt; '+fmtDate(ci)+'&lt;br&gt;';</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>if(co)d+='&lt;strong&gt;Check-out:&lt;/strong&gt; '+fmtDate(co)+'&lt;br&gt;';</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>if(camper)d+='&lt;strong&gt;Camper:&lt;/strong&gt; '+camper+'&lt;br&gt;';</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>if(loc)d+='&lt;strong&gt;Location:&lt;/strong&gt; '+loc;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>return d;</p>
+<p dir="rtl" class="p1">}</p>
+<p dir="rtl" class="p1">function submitModal(){</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>var fn=document.getElementById('m-fname').value.trim();</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>var ln=document.getElementById('m-lname').value.trim();</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>var email=document.getElementById('m-email').value.trim();</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>var phone=document.getElementById('m-phone').value.trim();</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>var ci=document.getElementById('m-checkin').value;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>var co=document.getElementById('m-checkout').value;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>var camper=document.getElementById('m-camper').value;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>var loc=document.getElementById('m-location').value.trim();</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>if(!email||!camper){alert('Please fill in your email and select a camper to continue.');return;}</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>document.getElementById('successDetail').innerHTML=buildDetail(fn,ln,email,phone,ci,co,camper,loc);</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>document.getElementById('modalFormWrap').style.display='none';</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>document.getElementById('modalSuccess').style.display='block';</p>
+<p dir="rtl" class="p1">}</p>
+<p dir="rtl" class="p1">function submitForm(){</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>var fn=document.getElementById('fname').value.trim();</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>var ln=document.getElementById('lname').value.trim();</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>var email=document.getElementById('email').value.trim();</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>var phone=document.getElementById('phone').value.trim();</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>var ci=document.getElementById('checkin').value;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>var co=document.getElementById('checkout').value;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>var camper=document.getElementById('campertype').value;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>var loc=document.getElementById('location').value.trim();</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>if(!email||!camper){alert('Please fill in your email and select a camper to continue.');return;}</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>document.getElementById('m-fname').value=fn;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>document.getElementById('m-lname').value=ln;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>document.getElementById('m-email').value=email;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>document.getElementById('m-phone').value=phone;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>document.getElementById('m-checkin').value=ci;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>document.getElementById('m-checkout').value=co;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>document.getElementById('m-camper').value=camper;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>document.getElementById('m-location').value=loc;</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>openModal();</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>submitModal();</p>
+<p dir="rtl" class="p1">}</p>
+<p dir="rtl" class="p1">function sendContact(){</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>var p=document.getElementById('c-phone').value.trim();</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>var e=document.getElementById('c-email').value.trim();</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>if(!p&amp;&amp;!e){alert('Please enter a phone number or email.');return;}</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>document.getElementById('contact-confirm').style.display='block';</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>document.getElementById('c-phone').value='';</p>
+<p dir="rtl" class="p1"><span class="Apple-converted-space">  </span>document.getElementById('c-email').value='';</p>
+<p dir="rtl" class="p1">}</p>
+<p dir="rtl" class="p1">function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open');}</p>
+<p dir="rtl" class="p1">function toggleFaq(el){var open=el.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open');});if(!open)el.classList.add('open');}</p>
+<p dir="rtl" class="p1">document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=this.getAttribute('href');if(id==='#')return;var t=document.querySelector(id);if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'});}});});</p>
+<p dir="rtl" class="p1">&lt;/script&gt;</p>
+<p dir="rtl" class="p1">&lt;/body&gt;</p>
+<p dir="rtl" class="p1">&lt;/html&gt;</p>
+</body>
+</html>
